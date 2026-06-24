@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout(~{::title}, ~{::section})}">
+<head>
+    <title th:text="${product.name}">Detail produit</title>
+</head>
+<body>
+<section>
+    <div class="mb-4">
+        <a th:href="@{/products}" class="text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Retour a la liste
+        </a>
+    </div>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 560px;">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h1 class="h4 mb-0" th:text="${product.name}">Produit</h1>
+            <span th:if="${product.quantity < 10}" class="badge text-bg-warning">Stock faible</span>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Identifiant</dt>
+                <dd class="col-sm-8" th:text="${product.id}">1</dd>
+
+                <dt class="col-sm-4">Prix</dt>
+                <dd class="col-sm-8">
+                    <span th:text="${#numbers.formatDecimal(product.price, 1, 2)} + ' MAD'">0.00 MAD</span>
+                </dd>
+
+                <dt class="col-sm-4">Quantite</dt>
+                <dd class="col-sm-8" th:text="${product.quantity}">0</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-white d-flex gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/products/{id}/edit(id=${product.id})}">
+                <i class="bi bi-pencil"></i> Modifier
+            </a>
+            <form th:action="@{/products/{id}/delete(id=${product.id})}" method="post"
+                  onsubmit="return confirm('Supprimer ce produit ?');">
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-trash"></i> Supprimer
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>
